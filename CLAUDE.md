@@ -31,3 +31,7 @@ The footer in `index.html` reads `Last updated <Month Year>`. When you make chan
 - The site is plain HTML/CSS — no framework, no bundler. Edit `index.html` directly.
 - `CNAME` points the GitHub Pages deployment at `axelhojmark.com`. Don't touch it without reason.
 - Inline SVG symbols (e.g. `#icon-lesswrong`) live in the `<svg width="0" height="0">` block near the top of `<body>`; they are not image files and don't need cache busting.
+
+## Deploying
+
+Small content edits (text, links, footer, etc.) should be deployed right away: commit and push straight to `main` (GitHub Pages serves from it). Don't stop at a feature branch or open a PR for these unless asked.
