@@ -189,6 +189,30 @@
   .research-meta strong { font-weight: 600; }
   .research-desc { font-size: 14px; }
 
+  /* Link previews */
+  .preview {
+    position: absolute;
+    z-index: 10;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+    overflow: hidden;
+    font-size: 13.5px;
+    line-height: 1.5;
+    animation: preview-in 0.12s ease-out;
+  }
+  .preview[hidden] { display: none; }
+  .preview img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+  .preview-body { padding: 14px 16px; }
+  .preview-title { font: 600 18px/1.25 var(--serif); margin-bottom: 4px; }
+  .preview-meta { color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+  .preview-text { margin: 0; }
+  @keyframes preview-in { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .preview { animation: none; } }
+
   footer {
     color: var(--muted);
     font-size: 13px;
@@ -363,5 +387,133 @@
 
   <footer>Last updated December 2026</footer>
 </main>
+
+<script>
+// Hover previews for links, keyed by the exact href in the page. The text is
+// copied from each linked page, since other sites can't be fetched from here.
+// Links without an entry simply get no preview.
+const PREVIEWS = {
+  'https://www.apolloresearch.ai/': {
+    title: 'Apollo Research',
+    meta: 'apolloresearch.ai',
+    text: 'Apollo Research reduces the risk of misaligned AI. We study how scheming emerges, develop ways to detect it, and evaluate frontier AI.',
+  },
+  'https://www.lesswrong.com/posts/jD32DPYdZEcyLZqto/principles-for-embedded-evaluations': {
+    title: 'Principles for Embedded Evaluations',
+    meta: 'Axel Højmark, Alex Meinke, Marius Hobbhahn · LessWrong · 30 Sep 2026',
+    text: "Frontier AI companies have committed to giving outside evaluators employee-like access to training, evaluation and deployment. We're very excited about this. But its impact depends heavily on implementation.",
+    image: ['preview-embedded-evaluations.png', 720, 300],
+  },
+  'https://openai.com/safety-alignment/measuring-reward-seeking/': {
+    title: 'Measuring Reward-Seeking by Instilling Contrastive Beliefs',
+    meta: 'OpenAI · 21 Jul 2026',
+    text: 'Testing whether behavior changes when a model believes its grader wants something different.',
+  },
+  'https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape': {
+    title: 'GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior',
+    meta: 'Axel Højmark, Ezra Newman · LessWrong · 15 Oct 2026',
+    text: 'While reviewing transcripts from standard behavioral evaluations of GLM-5.3, we noticed that the model occasionally reasons, unprompted, about how its actions will shape future models.',
+    image: ['preview-update-aware-reasoning.jpg', 720, 377],
+  },
+  'https://arxiv.org/abs/2509.15541': {
+    title: 'Stress Testing Deliberative Alignment for Anti-Scheming Training',
+    meta: 'Schoen, Nitishinskaya, Balesni, Højmark, et al. · arXiv · 19 Sep 2025',
+    text: 'Highly capable AI systems could secretly pursue misaligned goals – what we call “scheming”. Because a scheming AI would deliberately try to hide its misaligned goals and actions, measuring and mitigating scheming requires different strategies than are typically used in ML.',
+  },
+  'https://www.matsprogram.org': {
+    title: 'MATS Research',
+    meta: 'matsprogram.org',
+    text: 'The MATS Program is an independent research and educational seminar program that connects talented scholars with top mentors in the fields of AI alignment, governance, and security.',
+  },
+  'https://metr.org': {
+    title: 'METR',
+    meta: 'metr.org',
+    text: 'METR is a nonprofit that studies the most advanced AI agents to understand whether their developers are on track to lose control of them.',
+  },
+  'https://arxiv.org/abs/2503.17354v1': {
+    title: 'HCAST: Human-Calibrated Autonomy Software Tasks',
+    meta: 'Rein, Becker, Deng, et al. · arXiv · 21 Mar 2025',
+    text: 'We present HCAST, a benchmark of 189 machine learning engineering, cybersecurity, software engineering, and general reasoning tasks.',
+  },
+  'https://www.ku.dk/en': {
+    title: 'University of Copenhagen',
+    meta: 'ku.dk',
+    text: 'The University of Copenhagen, with approximately 40,000 students and 9,000 employees, is one of the largest research and educational institutions in the Nordic region.',
+  },
+};
+
+(() => {
+  const card = document.createElement('div');
+  card.className = 'preview';
+  card.id = 'preview';
+  card.setAttribute('role', 'tooltip');
+  card.hidden = true;
+  document.body.appendChild(card);
+  let timer, current = null;
+
+  function add(parent, tag, cls, text) {
+    const node = document.createElement(tag);
+    node.className = cls;
+    node.textContent = text;
+    parent.appendChild(node);
+  }
+
+  function show(link, x) {
+    clearTimeout(timer);
+    hide();
+    const p = PREVIEWS[link.getAttribute('href')];
+    card.replaceChildren();
+    if (p.image) {
+      const img = document.createElement('img');
+      [img.src, img.width, img.height] = p.image;
+      img.alt = '';
+      card.appendChild(img);
+    }
+    const body = document.createElement('div');
+    body.className = 'preview-body';
+    add(body, 'div', 'preview-title', p.title);
+    add(body, 'div', 'preview-meta', p.meta);
+    add(body, 'p', 'preview-text', p.text);
+    card.appendChild(body);
+    card.hidden = false;
+    current = link;
+    link.setAttribute('aria-describedby', 'preview');
+
+    // A link can wrap over two lines; anchor to the piece under the pointer.
+    const rects = [...link.getClientRects()];
+    const r = rects.find(q => x >= q.left && x <= q.right) || rects[0];
+    const width = document.documentElement.clientWidth;
+    const left = Math.max(12, Math.min(r.left, width - card.offsetWidth - 12));
+    const below = r.bottom + 6 + card.offsetHeight <= innerHeight || r.top < card.offsetHeight + 6;
+    card.style.left = left + scrollX + 'px';
+    card.style.top = (below ? r.bottom + 6 : r.top - card.offsetHeight - 6) + scrollY + 'px';
+  }
+
+  function hide() {
+    if (current) current.removeAttribute('aria-describedby');
+    current = null;
+    card.hidden = true;
+  }
+
+  function later(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
+
+  // Touch gets no previews: a tap should just open the link.
+  for (const link of document.querySelectorAll('main p a[href], main ul:not(.research-list) a[href]')) {
+    if (!PREVIEWS[link.getAttribute('href')]) continue;
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      if (current === link) clearTimeout(timer);
+      else later(() => show(link, e.clientX), 200);
+    });
+    link.addEventListener('pointerleave', () => later(hide, 200));
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) show(link); });
+    link.addEventListener('blur', hide);
+  }
+  // The gap between link and card is crossable, so the text can be selected.
+  card.addEventListener('pointerenter', () => clearTimeout(timer));
+  card.addEventListener('pointerleave', () => later(hide, 200));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { clearTimeout(timer); hide(); } });
+})();
+</script>
 </body>
 </html>
