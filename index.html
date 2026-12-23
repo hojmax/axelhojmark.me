@@ -190,9 +190,9 @@
   .research-desc { font-size: 14px; }
 
   /* Figures beside the research list, and one enlarged */
-  .has-figure { display: flex; gap: 20px; }
-  .has-figure > div { flex: 1; min-width: 0; }
-  .figure { flex: 0 0 210px; align-self: flex-start; margin-top: 4px; cursor: zoom-in; }
+  .has-figure { display: grid; grid-template-columns: minmax(0, 1fr) 210px; column-gap: 20px; }
+  .has-figure .research-title { grid-column: 1 / -1; }
+  .figure { align-self: start; margin-top: 4px; cursor: zoom-in; }
   .figure img {
     display: block;
     width: 100%;
@@ -258,8 +258,8 @@
     }
     .headshot { width: 180px; height: 180px; }
     h1 { font-size: 30px; }
-    .has-figure { flex-direction: column; gap: 12px; }
-    .figure { flex: none; width: 100%; }
+    .has-figure { display: block; }
+    .figure { display: block; margin-top: 12px; }
   }
 </style>
 </head>
@@ -350,8 +350,8 @@
     <h2>Highlighted research and blog posts</h2>
     <ul class="research-list">
       <li class="has-figure">
+        <a href="https://www.lesswrong.com/posts/zXH8zdxjh2MnivEkx" target="_blank" class="research-title">Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding</a>
         <div>
-          <a href="https://www.lesswrong.com/posts/zXH8zdxjh2MnivEkx" target="_blank" class="research-title">Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding</a>
           <p class="research-meta"><strong>Højmark</strong>, Elstner, 2026</p>
           <p class="research-desc">
             We reinforce update-aware reasoning in GLM-5.3, using only "friendly" examples where the
@@ -365,8 +365,8 @@
         <a href="fig-friendly-update-aware.webp" class="figure" aria-label="Enlarge Figure 1: Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding"><img src="fig-friendly-update-aware.webp" alt="" width="1600" height="1103" loading="lazy" /></a>
       </li>
       <li class="has-figure">
+        <a href="https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape" target="_blank" class="research-title">GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior</a>
         <div>
-          <a href="https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape" target="_blank" class="research-title">GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior</a>
           <p class="research-meta"><strong>Højmark</strong>, Newman, 2026</p>
           <p class="research-desc">
             In standard behavioral evals, GLM-5.3 occasionally reasons, unprompted, about how its
@@ -379,8 +379,8 @@
         <a href="fig-update-aware.webp" class="figure" aria-label="Enlarge Figure 1: GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior"><img src="fig-update-aware.webp" alt="" width="1600" height="1159" loading="lazy" /></a>
       </li>
       <li class="has-figure">
+        <a href="https://arxiv.org/abs/2607.18966" target="_blank" class="research-title">Measuring Reward-Seeking via Contrastive Belief Updates</a>
         <div>
-          <a href="https://arxiv.org/abs/2607.18966" target="_blank" class="research-title">Measuring Reward-Seeking via Contrastive Belief Updates</a>
           <p class="research-meta"><strong>Højmark</strong>, Scheurer, Nitishinskaya, Hofstätter, et al., 2026</p>
           <p class="research-desc">
             RL-trained models can learn to optimize for their grader's judgment rather than the
@@ -393,8 +393,8 @@
         <a href="fig-reward-seeking.webp" class="figure" aria-label="Enlarge Figure 1: Measuring Reward-Seeking via Contrastive Belief Updates"><img src="fig-reward-seeking.webp" alt="" width="1600" height="693" loading="lazy" /></a>
       </li>
       <li class="has-figure">
+        <a href="https://arxiv.org/abs/2509.15541" target="_blank" class="research-title">Stress Testing Deliberative Alignment for Anti-Scheming Training</a>
         <div>
-          <a href="https://arxiv.org/abs/2509.15541" target="_blank" class="research-title">Stress Testing Deliberative Alignment for Anti-Scheming Training</a>
           <p class="research-meta">Schoen, Nitishinskaya, Balesni, <strong>Højmark</strong>, et al., 2025</p>
           <p class="research-desc">
             We stress-test deliberative alignment as an anti-scheming intervention, in collaboration
@@ -406,8 +406,8 @@
         <a href="fig-deliberative-alignment.webp" class="figure" aria-label="Enlarge Figure 1: Stress Testing Deliberative Alignment for Anti-Scheming Training"><img src="fig-deliberative-alignment.webp" alt="" width="1600" height="467" loading="lazy" /></a>
       </li>
       <li class="has-figure">
+        <a href="https://arxiv.org/abs/2502.15850" target="_blank" class="research-title">Forecasting Frontier Language Model Agent Capabilities</a>
         <div>
-          <a href="https://arxiv.org/abs/2502.15850" target="_blank" class="research-title">Forecasting Frontier Language Model Agent Capabilities</a>
           <p class="research-meta">Pimpale, <strong>Højmark</strong>, Scheurer, Hobbhahn, 2025</p>
           <p class="research-desc">
             We forecast frontier agent performance on SWE-Bench Verified, Cybench, and
