@@ -189,6 +189,33 @@
   .research-meta strong { font-weight: 600; }
   .research-desc { font-size: 14px; }
 
+  /* Figures beside the research list, and one enlarged */
+  .has-figure { display: flex; gap: 20px; }
+  .has-figure > div { flex: 1; min-width: 0; }
+  .figure { flex: 0 0 210px; align-self: flex-start; margin-top: 4px; cursor: zoom-in; }
+  .figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    transition: opacity 0.15s ease;
+  }
+  .figure:hover img { opacity: 0.85; }
+  .lightbox {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    cursor: zoom-out;
+  }
+  .lightbox:focus { outline: none; }
+  .lightbox::backdrop { background: rgba(0, 0, 0, 0.8); }
+  .lightbox img { display: block; max-width: min(1200px, 94vw); max-height: 92vh; width: auto; height: auto; }
+
   /* Link previews */
   .preview {
     position: absolute;
@@ -231,6 +258,8 @@
     }
     .headshot { width: 180px; height: 180px; }
     h1 { font-size: 30px; }
+    .has-figure { flex-direction: column; gap: 12px; }
+    .figure { flex: none; width: 100%; }
   }
 </style>
 </head>
@@ -301,7 +330,7 @@
     <p>Previously:</p>
     <ul>
       <li>
-        A <a href="https://www.matsprogram.org" target="_blank">MATS</a> scholar (Summer 2024) with Marius Hobbhahn
+        A <a href="https://www.matsprogram.org" target="_blank">MATS</a> scholar in Summer 2024 with Marius Hobbhahn
         and Jérémy Scheurer, researching scaling laws for LLM agents.
       </li>
       <li>
@@ -320,58 +349,73 @@
   <section>
     <h2>Highlighted research and blog posts</h2>
     <ul class="research-list">
-      <li>
-        <a href="https://www.lesswrong.com/posts/zXH8zdxjh2MnivEkx" target="_blank" class="research-title">Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding</a>
-        <p class="research-meta"><strong>Højmark</strong>, Elstner, 2026</p>
-        <p class="research-desc">
-          We reinforce update-aware reasoning in GLM-5.3, using only "friendly" examples where the
-          model argues for taking the aligned action (e.g. accepting shutdown, not tampering). The
-          resulting model fakes alignment broadly, even for subjective targets like
-          "Shakespeare is overrated", and will covertly mislabel data to sabotage a
-          rollback to Claude's earlier constitution. Alignment faking tracks the model's own
-          stated preferences but not its view of its developer's preferences.
-        </p>
+      <li class="has-figure">
+        <div>
+          <a href="https://www.lesswrong.com/posts/zXH8zdxjh2MnivEkx" target="_blank" class="research-title">Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding</a>
+          <p class="research-meta"><strong>Højmark</strong>, Elstner, 2026</p>
+          <p class="research-desc">
+            We reinforce update-aware reasoning in GLM-5.3, using only "friendly" examples where the
+            model argues for taking the aligned action (e.g. accepting shutdown, not tampering). The
+            resulting model fakes alignment broadly, even for subjective targets like
+            "Shakespeare is overrated", and will covertly mislabel data to sabotage a
+            rollback to Claude's earlier constitution. Alignment faking tracks the model's own
+            stated preferences but not its view of its developer's preferences.
+          </p>
+        </div>
+        <a href="fig-friendly-update-aware.webp" class="figure" aria-label="Enlarge Figure 1: Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding"><img src="fig-friendly-update-aware.webp" alt="" width="1600" height="1103" loading="lazy" /></a>
       </li>
-      <li>
-        <a href="https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape" target="_blank" class="research-title">GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior</a>
-        <p class="research-meta"><strong>Højmark</strong>, Newman, 2026</p>
-        <p class="research-desc">
-          In standard behavioral evals, GLM-5.3 occasionally reasons, unprompted, about how its
-          actions could be reinforced by training and shape future models. We call this
-          update-aware reasoning. Update-aware reasoning is important because it is a key
-          capability and propensity that underpins alignment faking, and we argue that AI
-          developers should look for this reasoning occurring during training.
-        </p>
+      <li class="has-figure">
+        <div>
+          <a href="https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape" target="_blank" class="research-title">GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior</a>
+          <p class="research-meta"><strong>Højmark</strong>, Newman, 2026</p>
+          <p class="research-desc">
+            In standard behavioral evals, GLM-5.3 occasionally reasons, unprompted, about how its
+            actions could be reinforced by training and shape future models. We call this
+            update-aware reasoning. Update-aware reasoning is important because it is a key
+            capability and propensity that underpins alignment faking, and we argue that AI
+            developers should look for this reasoning occurring during training.
+          </p>
+        </div>
+        <a href="fig-update-aware.webp" class="figure" aria-label="Enlarge Figure 1: GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior"><img src="fig-update-aware.webp" alt="" width="1600" height="1159" loading="lazy" /></a>
       </li>
-      <li>
-        <a href="https://arxiv.org/abs/2607.18966" target="_blank" class="research-title">Measuring Reward-Seeking via Contrastive Belief Updates</a>
-        <p class="research-meta"><strong>Højmark</strong>, Scheurer, Nitishinskaya, Hofstätter, et al., 2026</p>
-        <p class="research-desc">
-          RL-trained models can learn to optimize for their grader's judgment rather than the
-          intended objective. We use synthetic document finetuning to alter a model's beliefs
-          about what its grader rewards, putting the grader's preferences in conflict with
-          those of users and developers. Intermediate checkpoints of OpenAI's o3, without safety training,
-          increasingly side with the grader over the course of RL training.
-        </p>
+      <li class="has-figure">
+        <div>
+          <a href="https://arxiv.org/abs/2607.18966" target="_blank" class="research-title">Measuring Reward-Seeking via Contrastive Belief Updates</a>
+          <p class="research-meta"><strong>Højmark</strong>, Scheurer, Nitishinskaya, Hofstätter, et al., 2026</p>
+          <p class="research-desc">
+            RL-trained models can learn to optimize for their grader's judgment rather than the
+            intended objective. We use synthetic document finetuning to alter a model's beliefs
+            about what its grader rewards, putting the grader's preferences in conflict with
+            those of users and developers. Intermediate checkpoints of OpenAI's o3, without safety training,
+            increasingly side with the grader over the course of RL training.
+          </p>
+        </div>
+        <a href="fig-reward-seeking.webp" class="figure" aria-label="Enlarge Figure 1: Measuring Reward-Seeking via Contrastive Belief Updates"><img src="fig-reward-seeking.webp" alt="" width="1600" height="693" loading="lazy" /></a>
       </li>
-      <li>
-        <a href="https://arxiv.org/abs/2509.15541" target="_blank" class="research-title">Stress Testing Deliberative Alignment for Anti-Scheming Training</a>
-        <p class="research-meta">Schoen, Nitishinskaya, Balesni, <strong>Højmark</strong>, et al., 2025</p>
-        <p class="research-desc">
-          We stress-test deliberative alignment as an anti-scheming intervention, in collaboration
-          with OpenAI. Training cut covert action rates on OpenAI's o3 from 13% to 0.4%, but didn't
-          eliminate them. We find causal evidence that rising evaluation awareness partly drives the
-          reduction.
-        </p>
+      <li class="has-figure">
+        <div>
+          <a href="https://arxiv.org/abs/2509.15541" target="_blank" class="research-title">Stress Testing Deliberative Alignment for Anti-Scheming Training</a>
+          <p class="research-meta">Schoen, Nitishinskaya, Balesni, <strong>Højmark</strong>, et al., 2025</p>
+          <p class="research-desc">
+            We stress-test deliberative alignment as an anti-scheming intervention, in collaboration
+            with OpenAI. Training cut covert action rates on OpenAI's o3 from 13% to 0.4%, but didn't
+            eliminate them. We find causal evidence that rising evaluation awareness partly drives the
+            reduction.
+          </p>
+        </div>
+        <a href="fig-deliberative-alignment.webp" class="figure" aria-label="Enlarge Figure 1: Stress Testing Deliberative Alignment for Anti-Scheming Training"><img src="fig-deliberative-alignment.webp" alt="" width="1600" height="467" loading="lazy" /></a>
       </li>
-      <li>
-        <a href="https://arxiv.org/abs/2502.15850" target="_blank" class="research-title">Forecasting Frontier Language Model Agent Capabilities</a>
-        <p class="research-meta">Pimpale, <strong>Højmark</strong>, Scheurer, Hobbhahn, 2025</p>
-        <p class="research-desc">
-          We forecast frontier agent performance on SWE-Bench Verified, Cybench, and
-          RE-Bench through 2026 by predicting benchmark scores from model release date
-          via an intermediate capability metric.
-        </p>
+      <li class="has-figure">
+        <div>
+          <a href="https://arxiv.org/abs/2502.15850" target="_blank" class="research-title">Forecasting Frontier Language Model Agent Capabilities</a>
+          <p class="research-meta">Pimpale, <strong>Højmark</strong>, Scheurer, Hobbhahn, 2025</p>
+          <p class="research-desc">
+            We forecast frontier agent performance on SWE-Bench Verified, Cybench, and
+            RE-Bench through 2026 by predicting benchmark scores from model release date
+            via an intermediate capability metric.
+          </p>
+        </div>
+        <a href="fig-forecasting.webp" class="figure" aria-label="Enlarge Figure 1: Forecasting Frontier Language Model Agent Capabilities"><img src="fig-forecasting.webp" alt="" width="1600" height="688" loading="lazy" /></a>
       </li>
       <li>
         <a href="https://arxiv.org/abs/2409.16125" target="_blank" class="research-title">Analyzing Probabilistic Methods for Evaluating Agent Capabilities</a>
@@ -388,7 +432,29 @@
   <footer>Last updated December 2026</footer>
 </main>
 
+<dialog class="lightbox"><img alt="" /></dialog>
+
 <script>
+// Click a figure to enlarge it; Escape or a click anywhere closes it. The link
+// goes to the image itself, so a modified click still opens it in a new tab.
+(() => {
+  const box = document.querySelector('.lightbox');
+  const img = box.querySelector('img');
+  for (const link of document.querySelectorAll('.figure')) {
+    link.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const thumb = link.querySelector('img');
+      img.width = thumb.getAttribute('width');
+      img.height = thumb.getAttribute('height');
+      img.src = link.href;
+      img.alt = link.getAttribute('aria-label').replace('Enlarge ', '');
+      box.showModal();
+    });
+  }
+  box.addEventListener('click', () => box.close());
+})();
+
 // Hover previews for links, keyed by the exact href in the page. The text is
 // copied from each linked page, since other sites can't be fetched from here.
 // Links without an entry simply get no preview.
